@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <style>
+      @font-face {
+        font-family: coc;
+        src: url(font.ttf);
+      }
+      body {
+        font-family:coc
+      }
+    </style>
+  </head>
+  <body>
+    <body>
+      <table id="data" style="padding: 0 50px 0 50px; text-align:center; width:100%; border:1px solid #000000; table-layout: auto;"></table>
+    </body>
+    <script>
+      loaddata()
+      async function loaddata() {
+        const response = await fetch("https://coc.skhideout.repl.co/data");
+        var data = await response.json();
+        buildTable(data);
+      };
+      function buildTable(data){
+       let tabledata = 
+      `<tr style="background-color:#000000; color:#ffffff;">
+        <th style="padding-left:10px; padding-right:10px">S. No.</th>
+        <th style="padding-left:10px; padding-right:10px">Name</th>
+        <th style="padding-left:10px; padding-right:10px">Tag</th>
+        <th style="padding-left:10px; padding-right:10px">Town Hall</th>
+        <th style="padding-left:10px; padding-right:10px">Trophies</th>
+        <th style="padding-left:10px; padding-right:10px">Donations</th>
+        <th style="padding-left:10px; padding-right:10px">Contribution</th>
+        <th style="padding-left:10px; padding-right:10px">War Stars</th>
+        <th style="padding-left:10px; padding-right:10px">Raid Attack</th>
+      </tr>`;
+        
+        let i = 1;
+
+        for (const key in data){
+          var row = 
+      `<tr>
+        <td style="border:1px solid #000000;">${i}</td>
+        <td style="border:1px solid #000000;">${data[key].name}</td>
+        <td style="border:1px solid #000000;">${key}</td>
+        <td style="border:1px solid #000000;">${data[key].townhall}</td>
+        <td style="border:1px solid #000000;">${data[key].trophies}</td>
+        <td style="border:1px solid #000000;">${data[key].donations}</td>
+        <td style="border:1px solid #000000;">${data[key].contribution}</td>
+        <td style="border:1px solid #000000;">${data[key].warstars}</td>
+        <td style="border:1px solid #000000;">${data[key].raidattacks}</td>
+      </tr>`;
+          tabledata += row;
+          i++;
+        }
+        document.getElementById("data").innerHTML = tabledata;
+      };
+    </script>
+  </body>
+</html>
